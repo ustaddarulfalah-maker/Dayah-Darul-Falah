@@ -1,0 +1,8 @@
+{
+  "name": "Remix Yayasan Darul Falah Al-Aziziyyah",
+  "description": "Website resmi Dayah Madinatuddiniyyah Darul Falah Al-Aziziyyah Aceh Tamiang dengan pendaftaran santri baru online, rekap Excel dan Google Sheets di Google Drive, galeri kegiatan, program pendidikan, jadwal harian, dan dashboard admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
