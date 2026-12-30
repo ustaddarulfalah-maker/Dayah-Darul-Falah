@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { DAYAH_ASSETS, DAYAH_PROFILE } from '../../data/defaultContent';
 import { downloadExcelFile } from '../../lib/excelExport';
 import {
+  formatReadableAuthError,
   formatReadableFirestoreError,
   initAuthListener,
   logoutGoogle,
@@ -131,11 +132,8 @@ export function AdminDashboard({
         notify('Berhasil masuk dan terhubung ke Google Drive & Sheets.', 'success');
       }
     } catch (err) {
-      setAuthError(
-        err instanceof Error
-          ? err.message
-          : 'Gagal masuk dengan Google. Pastikan pop-up browser diizinkan.'
-      );
+      console.error('Google sign-in failed:', err);
+      setAuthError(formatReadableAuthError(err));
     } finally {
       setSigningIn(false);
     }
