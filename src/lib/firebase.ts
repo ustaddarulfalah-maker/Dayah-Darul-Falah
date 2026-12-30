@@ -62,6 +62,32 @@ export const signInWithGoogleWorkspace = async (): Promise<{
   }
 };
 
+export function formatReadableAuthError(error: unknown): string {
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code: unknown }).code)
+      : '';
+
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return `Domain "${window.location.hostname}" belum diizinkan untuk login. Tambahkan domain ini di Firebase Console > Authentication > Settings > Authorized domains, lalu coba lagi.`;
+    case 'auth/popup-blocked':
+      return 'Jendela pop-up login diblokir browser. Izinkan pop-up untuk situs ini lalu coba lagi.';
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return 'Jendela login ditutup sebelum selesai. Silakan coba masuk kembali.';
+    case 'auth/operation-not-allowed':
+      return 'Metode login Google belum diaktifkan di Firebase Console > Authentication > Sign-in method.';
+    case 'auth/network-request-failed':
+      return 'Koneksi internet bermasalah. Periksa jaringan Anda lalu coba lagi.';
+    case 'auth/operation-not-supported-in-this-environment':
+      return 'Login tidak didukung di tampilan ini. Buka website langsung di tab browser baru lalu coba lagi.';
+    default:
+      if (error instanceof Error && error.message) return error.message;
+      return 'Gagal masuk dengan Google. Pastikan pop-up browser diizinkan.';
+  }
+}
+
 export const getWorkspaceAccessToken = (): string | null => cachedAccessToken;
 
 export const clearWorkspaceAccessToken = () => {
